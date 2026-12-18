@@ -1,7 +1,7 @@
 # Alpine (musl) works here because gRPC to headscale runs as plain HTTP inside
 # the cluster (no system TLS library needed) and Kubernetes API calls use rustls
 # with bundled CA certs — no system OpenSSL required.
-FROM docker.io/library/rust:1.96-alpine@sha256:a41f7740f8b45d45795624eec13a8b42263cc700f19f7e4e86e04d3dda08a479 AS chef
+FROM docker.io/library/rust:1.100-alpine@sha256:68c96a48cf7f805dc474b7f73379b03b79753d9894bf35d2fbdfa5c59b06e8b0 AS chef
 WORKDIR /build
 RUN apk add --no-cache musl-dev git && cargo install cargo-chef
 
